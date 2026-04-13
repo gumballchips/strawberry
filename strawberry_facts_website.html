@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🍓 SUPER STRAWBERRY WORLD 🍓</title>
+  <style>
+    body {
+      background-color: #ff99cc;
+      font-family: "Comic Sans MS", cursive;
+      color: black;
+      text-align: center;
+      cursor: crosshair;
+    }
+
+    h1 {
+      font-size: 48px;
+      background-color: yellow;
+      border: 5px dashed red;
+      padding: 10px;
+      animation: flash 1s infinite;
+    }
+
+    @keyframes flash {
+      0% { color: red; }
+      50% { color: blue; }
+      100% { color: green; }
+    }
+
+    img {
+      width: 500px;
+      border: 10px ridge green;
+      margin: 20px;
+    }
+
+    #factBox {
+      background: white;
+      border: 5px solid blue;
+      padding: 15px;
+      width: 60%;
+      margin: auto;
+      font-size: 18px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px;
+      background: lime;
+      border: 3px solid black;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    marquee {
+      font-size: 20px;
+      color: red;
+    }
+
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 16px;
+    }
+
+    .visitor {
+      margin-top: 15px;
+      font-size: 20px;
+      background: black;
+      color: lime;
+      display: inline-block;
+      padding: 5px 10px;
+    }
+
+    textarea {
+      width: 60%;
+      height: 80px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <marquee>🍓 WELCOME TO THE BEST STRAWBERRY WEBSITE EVER 🍓 CLICK EVERYTHING!!! 🍓</marquee>
+
+  <h1>🍓 STRAWBERRIES!!! 🍓</h1>
+
+  <img src="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif" width="200">
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/PerfectStrawberry.jpg">
+
+  <p>Strawberries are amazing and everyone loves them. They are juicy and red and cool.</p>
+  <p>They are not real berries but nobody cares because they taste good.</p>
+
+  <div id="factBox">CLICK BUTTON FOR EPIC STRAWBERRY FACT!!!</div>
+  <br>
+  <button onclick="newFact()">CLICK ME FOR FACT</button>
+  <button onclick="fakeDownload()">DOWNLOAD STRAWBERRY TOOLBAR</button>
+
+  <div>Facts Seen: <span id="count">0</span></div>
+  <div class="visitor">Visitors: <span id="visits">0</span></div>
+
+  <textarea id="guestbook" placeholder="SIGN MY GUESTBOOK!!!"></textarea><br>
+  <button onclick="signGuestbook()">SIGN</button>
+  <div id="entries"></div>
+
+  <audio autoplay loop>
+    <source src="https://www.myinstants.com/media/sounds/windows-xp-startup.mp3">
+  </audio>
+
+  <audio id="sound" src="https://www.myinstants.com/media/sounds/pop.mp3"></audio>
+
+  <script>
+    let count = 0;
+
+    let visits = localStorage.getItem("visits") || 0;
+    visits++;
+    localStorage.setItem("visits", visits);
+    document.getElementById("visits").innerText = visits;
+
+    const facts = [
+      "Strawberries have seeds outside.",
+      "They are red.",
+      "They taste good.",
+      "People like strawberries."
+    ];
+
+    function newFact() {
+      const randomIndex = Math.floor(Math.random() * facts.length);
+      document.getElementById("factBox").innerText = facts[randomIndex];
+      document.getElementById("sound").play();
+      count++;
+      document.getElementById("count").innerText = count;
+      createStrawberry();
+    }
+
+    function createStrawberry() {
+      const s = document.createElement("div");
+      s.innerText = "🍓";
+      s.style.position = "fixed";
+      s.style.left = Math.random() * window.innerWidth + "px";
+      s.style.top = "0px";
+      document.body.appendChild(s);
+
+      let fall = setInterval(() => {
+        s.style.top = (s.offsetTop + 5) + "px";
+        if (s.offsetTop > window.innerHeight) {
+          s.remove();
+          clearInterval(fall);
+        }
+      }, 50);
+    }
+
+    function fakeDownload() {
+      alert("DOWNLOADING... JUST KIDDING 😂");
+    }
+
+    function signGuestbook() {
+      const input = document.getElementById("guestbook");
+      const entry = document.createElement("div");
+      entry.innerText = input.value;
+      document.getElementById("entries").appendChild(entry);
+      input.value = "";
+    }
+
+    // sparkle cursor
+    document.addEventListener("mousemove", function(e) {
+      const sp = document.createElement("div");
+      sp.className = "sparkle";
+      sp.innerText = "✨";
+      sp.style.left = e.pageX + "px";
+      sp.style.top = e.pageY + "px";
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 500);
+    });
+
+    // annoying popup every 10 sec
+    setInterval(() => {
+      alert("🍓 YOU LOVE STRAWBERRIES 🍓");
+    }, 10000);
+
+    setInterval(newFact, 5000);
+  </script>
+
+</body>
+</html>
